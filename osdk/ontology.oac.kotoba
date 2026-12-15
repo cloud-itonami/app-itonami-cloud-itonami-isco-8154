@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8154
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.fabricprocessingisco8154.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8154")
+  (:iri-base "https://itonami.cloud/ns/fabric-processing-isco-8154#")
+
+  (class :fabric-processing-isco-8154/FabricProcessingBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:fabric-processing-isco-8154/DomainGovernedArtifact])
+    (:primary-key :fabric-processing-isco-8154/batchId)
+    (:required [:fabric-processing-isco-8154/batchId :fabric-processing-isco-8154/fabricType :fabric-processing-isco-8154/targetConcentrationCeiling :fabric-processing-isco-8154/measuredConcentration :fabric-processing-isco-8154/processTemperatureMin :fabric-processing-isco-8154/processTemperatureMax :fabric-processing-isco-8154/measuredTemperature])
+    (:invariant "The measured chemical concentration must not exceed the registered ceiling. Violation triggers automatic hold.")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :fabric-processing-isco-8154/ChemicalConcentrationReading
+    (:extends [:kotoba/Resource])
+    (:implements [:fabric-processing-isco-8154/DomainGovernedArtifact])
+    (:primary-key :fabric-processing-isco-8154/readingId)
+    (:required [:fabric-processing-isco-8154/readingId :fabric-processing-isco-8154/chemicalSubstance :fabric-processing-isco-8154/concentrationValue :fabric-processing-isco-8154/measuredAt :fabric-processing-isco-8154/exceedsCeiling :fabric-processing-isco-8154/sensorId :fabric-processing-isco-8154/batchId])
+    (:invariant "The measured process temperature must fall inside the registered safety-envelope band. Violation triggers automatic hold.")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :fabric-processing-isco-8154/ProcessTemperatureReading
+    (:extends [:kotoba/Resource])
+    (:implements [:fabric-processing-isco-8154/DomainGovernedArtifact])
+    (:primary-key :fabric-processing-isco-8154/readingId)
+    (:required [:fabric-processing-isco-8154/readingId :fabric-processing-isco-8154/temperatureValue :fabric-processing-isco-8154/measuredAt :fabric-processing-isco-8154/withinEnvelope :fabric-processing-isco-8154/sensorId :fabric-processing-isco-8154/envelopeBandId :fabric-processing-isco-8154/batchId])
+    (:invariant "Approve-concentrated-chemical-handling and approve-pressurized-equipment-operation always escalate to human sign-off regardless of confidenc")
+    (:meaning "Approval routing"))
+
+  (class :fabric-processing-isco-8154/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:fabric-processing-isco-8154/DomainGovernedArtifact])
+    (:primary-key :fabric-processing-isco-8154/decisionId)
+    (:required [:fabric-processing-isco-8154/decisionId :fabric-processing-isco-8154/decisionOutcome :fabric-processing-isco-8154/confidenceScore :fabric-processing-isco-8154/invariantViolations :fabric-processing-isco-8154/requiresHumanSignoff :fabric-processing-isco-8154/decidedAt :fabric-processing-isco-8154/governorNodeId :fabric-processing-isco-8154/batchId])
+    (:invariant "The governor never dispatches hardware — it only gates what the plant-monitoring robot may execute. Flow: intake → advise → govern → decide")
+    (:meaning "Process orchestration"))
+
+  (class :fabric-processing-isco-8154/HumanApprovalRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:fabric-processing-isco-8154/DomainGovernedArtifact])
+    (:primary-key :fabric-processing-isco-8154/approvalId)
+    (:required [:fabric-processing-isco-8154/approvalId :fabric-processing-isco-8154/approverId :fabric-processing-isco-8154/approvalStatus :fabric-processing-isco-8154/approvalRationale :fabric-processing-isco-8154/approvedAt :fabric-processing-isco-8154/escalationTrigger :fabric-processing-isco-8154/decisionId])
+    (:invariant "All governance decisions and human approval records are append-only audit-ledger entries. No mutation after commit.")
+    (:meaning "Audit trail integrity"))
+
+  (class :fabric-processing-isco-8154/SafetyEnvelopeBand
+    (:extends [:kotoba/Resource])
+    (:implements [:fabric-processing-isco-8154/DomainGovernedArtifact])
+    (:primary-key :fabric-processing-isco-8154/bandId)
+    (:required [:fabric-processing-isco-8154/bandId :fabric-processing-isco-8154/bandName :fabric-processing-isco-8154/minTemperature :fabric-processing-isco-8154/maxTemperature :fabric-processing-isco-8154/applicableFabricType :fabric-processing-isco-8154/isActive :fabric-processing-isco-8154/readingId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered process-temperature safety band defining acceptable min/max ranges for a fabric processing operation."))
+
+  (relation :fabric-processing-isco-8154/batchHasConcentrationReading
+    (:from :fabric-processing-isco-8154/FabricProcessingBatch)
+    (:to :fabric-processing-isco-8154/ChemicalConcentrationReading)
+    (:foreign-key :fabric-processing-isco-8154/batchId))
+
+  (relation :fabric-processing-isco-8154/batchHasTemperatureReading
+    (:from :fabric-processing-isco-8154/FabricProcessingBatch)
+    (:to :fabric-processing-isco-8154/ProcessTemperatureReading)
+    (:foreign-key :fabric-processing-isco-8154/batchId))
+
+  (relation :fabric-processing-isco-8154/batchHasGovernanceDecision
+    (:from :fabric-processing-isco-8154/FabricProcessingBatch)
+    (:to :fabric-processing-isco-8154/GovernanceDecision)
+    (:foreign-key :fabric-processing-isco-8154/batchId))
+
+  (relation :fabric-processing-isco-8154/governanceDecisionRequiresApproval
+    (:from :fabric-processing-isco-8154/GovernanceDecision)
+    (:to :fabric-processing-isco-8154/HumanApprovalRecord)
+    (:foreign-key :fabric-processing-isco-8154/decisionId))
+
+  (relation :fabric-processing-isco-8154/temperatureReadingCheckedAgainstBand
+    (:from :fabric-processing-isco-8154/ProcessTemperatureReading)
+    (:to :fabric-processing-isco-8154/SafetyEnvelopeBand)
+    (:foreign-key :fabric-processing-isco-8154/readingId))
+
+  (action :fabric-processing-isco-8154/register-concentration-ceiling
+    (:target :fabric-processing-isco-8154/FabricProcessingBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates the chemical-concentration ceiling for a fabric processing batch. This is a hard invariant — measured, not judged."))
+
+  (action :fabric-processing-isco-8154/record-concentration-reading
+    (:target :fabric-processing-isco-8154/ChemicalConcentrationReading)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingests a new telemetry measurement of chemical concentration and evaluates it against the batch ceiling."))
+
+  (action :fabric-processing-isco-8154/record-temperature-reading
+    (:target :fabric-processing-isco-8154/ProcessTemperatureReading)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingests a new telemetry measurement of process temperature and evaluates it against the safety-envelope band."))
+
+  (action :fabric-processing-isco-8154/render-governance-decision
+    (:target :fabric-processing-isco-8154/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the FabricProcessingGovernor logic to produce an approve, hold, or escalate-human decision for a batch based on invariant checks."))
+
+  (action :fabric-processing-isco-8154/approve-concentrated-chemical-handling
+    (:target :fabric-processing-isco-8154/HumanApprovalRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a human-approval escalation record for concentrated chemical handling. Always escalates to human sign-off regardless of confidence."))
+
+  (action :fabric-processing-isco-8154/approve-pressurized-equipment-operation
+    (:target :fabric-processing-isco-8154/HumanApprovalRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a human-approval escalation record for pressurized equipment operation. Always escalates to human sign-off regardless of confidence."))
+
+)

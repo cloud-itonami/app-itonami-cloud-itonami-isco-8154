@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-815-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8154",
+  "ontologySha256": "48d3a1d3edc96d51bb11caa213297a64b1cf189b43217174b72591f9cb74fd6f",
+  "ontologyMetadataSha256": "80f49b0ddffeb6f61b177b3d9e1bd0e9f0aea9d9ab994a52c8069e1b4ba9da92",
+  "sdkTreeSha256": "3e5264e59db52ccab47bc0d945c93335741b75dac7093e20be59498db00996dd",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f7718f337b7f0ed8d879fa431382f5e959211caf544362f989ed76e8697a57d8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e4160013c028d1b23513d9aa96b2719441e0d004606903c5bab7f72c87522c1f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "adea591c8b8945ae5a480a09a9456016a000b19f3157dd186fdc2496f4bf8925"
+    },
+    {
+      "path": "sdk/ontology/actions/approveConcentratedChemicalHandling.ts",
+      "sha256": "520cb29103a754c211c7d36e6d2e77e4e8cca518ecfd84c25d896ff4a7556252"
+    },
+    {
+      "path": "sdk/ontology/actions/approvePressurizedEquipmentOperation.ts",
+      "sha256": "fc0c50558446bf9ea7b9f8cb03c65aeca710fe3a2db8109cadadacdee32cd557"
+    },
+    {
+      "path": "sdk/ontology/actions/recordConcentrationReading.ts",
+      "sha256": "44c410ae0567aa84b6f72e18eda1d017b2bad961125486ae0efcd716cfe1433a"
+    },
+    {
+      "path": "sdk/ontology/actions/recordTemperatureReading.ts",
+      "sha256": "0fcacb5e044f3d4fef7b8fb457d7296f7b34473bf70838b227e113f7e74f2474"
+    },
+    {
+      "path": "sdk/ontology/actions/registerConcentrationCeiling.ts",
+      "sha256": "fa9ca12ca953c82c3fccbdbd2ef541c35ec34069148714be6ae3ef1dba299994"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGovernanceDecision.ts",
+      "sha256": "13f1c5e756e9fc81c88a06487c0cd47cd278a3f90d315f23c7074c894bf1926c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "56135ca6280bb66afcde63baccc5815ede878707ca9adf8c7b5c92fb96d92584"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9424fbc1bf9c325045236927dda4a35e7fd2b8dff05a8ef3108c52bd807bd673"
+    },
+    {
+      "path": "sdk/ontology/objects/ChemicalConcentrationReading.ts",
+      "sha256": "2859ba3d927240a7d1461f840022a530143f4248d4dcf6f7833782a3e8533a3b"
+    },
+    {
+      "path": "sdk/ontology/objects/FabricProcessingBatch.ts",
+      "sha256": "700a4490977d83bdf6bfa900fa6845509256f5fce6bcf667ece84795d047d8b7"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "d171c7b4e6dc01021fa5859c1e2bbd0d83089084cec802b6248a0c7f57ca124e"
+    },
+    {
+      "path": "sdk/ontology/objects/HumanApprovalRecord.ts",
+      "sha256": "dc2382a9627ca9994bbfd93bc8581c96f8acab4fda5a50c2a3c1bea0e1791d33"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessTemperatureReading.ts",
+      "sha256": "e4a8d8a759d1c151b03bfe6bcae68c48e7acdd4e0627a153bef177ae9d191785"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyEnvelopeBand.ts",
+      "sha256": "6fd1014d435b3b6b4c587957ea2f032e4780fadd53576888a6bb448f92a2184a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
