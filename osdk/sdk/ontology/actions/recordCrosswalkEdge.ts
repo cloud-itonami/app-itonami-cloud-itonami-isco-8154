@@ -8,26 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordConcentrationReading {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    chemicalSubstance: {
-      displayName: 'ChemicalSubstance';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
-    };
-    concentrationValue: {
-      displayName: 'ConcentrationValue';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,16 +29,16 @@ export namespace recordConcentrationReading {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
-    };
-    exceedsCeiling: {
-      displayName: 'ExceedsCeiling';
-      multiplicity: false;
-      nullable: true;
       type: 'boolean';
     };
     executionMode: {
@@ -59,22 +53,34 @@ export namespace recordConcentrationReading {
       nullable: false;
       type: 'string';
     };
-    measuredAt: {
-      displayName: 'MeasuredAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    readingId: {
-      displayName: 'ReadingId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sensorId: {
-      displayName: 'SensorId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +98,32 @@ export namespace recordConcentrationReading {
   };
 
   /**
-   * Ingests a new telemetry measurement of chemical concentration and evaluates it against the batch ceiling.
+   * Record a verified crosswalk edge from ISCO-8154.
    */
   export interface Params {
-    readonly batchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly chemicalSubstance: ActionParam.PrimitiveType<'string'>;
-
-    readonly concentrationValue: ActionParam.PrimitiveType<'double'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly exceedsCeiling?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly measuredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly readingId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sensorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace recordConcentrationReading {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingests a new telemetry measurement of chemical concentration and evaluates it against the batch ceiling.
+     * Record a verified crosswalk edge from ISCO-8154.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordConcentrationReading.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordConcentrationReading.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Ingests a new telemetry measurement of chemical concentration and evaluates it against the batch ceiling.
+ * Record a verified crosswalk edge from ISCO-8154.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [batchId]
- * @param {ActionParam.PrimitiveType<"string">} chemicalSubstance
- * @param {ActionParam.PrimitiveType<"double">} concentrationValue
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} [exceedsCeiling]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} measuredAt
- * @param {ActionParam.PrimitiveType<"string">} readingId
- * @param {ActionParam.PrimitiveType<"string">} [sensorId]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordConcentrationReading extends ActionDefinition<recordConcentrationReading.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordConcentrationReading';
-    description: 'Ingests a new telemetry measurement of chemical concentration and evaluates it against the batch ceiling.';
-    displayName: 'Record Concentration Reading';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-8154.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ChemicalConcentrationReading: {
+      Isco8154CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordConcentrationReading.ParamsDefinition;
-    rid: 'ri.action.record-concentration-reading';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-concentration-reading';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: recordConcentrationReading.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'recordConcentrationReading';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'record-concentration-reading';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordConcentrationReading: recordConcentrationReading = {
-  apiName: 'recordConcentrationReading',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'record-concentration-reading',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

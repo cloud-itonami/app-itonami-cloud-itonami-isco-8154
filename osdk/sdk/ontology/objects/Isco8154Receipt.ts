@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChemicalConcentrationReading } from './ChemicalConcentrationReading.js';
-import type { ProcessTemperatureReading } from './ProcessTemperatureReading.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { Isco8154SchemeEntry } from './Isco8154SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FabricProcessingBatch {
+export namespace Isco8154Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fabricType'
     | 'governanceStatus'
-    | 'measuredConcentration'
-    | 'measuredTemperature'
-    | 'processTemperatureMax'
-    | 'processTemperatureMin'
-    | 'targetConcentrationCeiling'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly concentrationReadings: ChemicalConcentrationReading.ObjectSet;
-    readonly governanceDecisions: GovernanceDecision.ObjectSet;
-    readonly temperatureReadings: ProcessTemperatureReading.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8154SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,45 +64,45 @@ export namespace FabricProcessingBatch {
     /**
      *   property status: active
      *
-     *   display name: 'FabricType'
-     */
-    readonly fabricType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredConcentration'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredConcentration: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredTemperature'
+     *   display name: 'ReceiptId'
      */
-    readonly measuredTemperature: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProcessTemperatureMax'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly processTemperatureMax: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessTemperatureMin'
+     *   display name: 'RootCid'
      */
-    readonly processTemperatureMin: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetConcentrationCeiling'
+     *   display name: 'SchemeEntryId'
      */
-    readonly targetConcentrationCeiling: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace FabricProcessingBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FabricProcessingBatch, FabricProcessingBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8154Receipt, Isco8154Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FabricProcessingBatch.Props = keyof FabricProcessingBatch.Props,
-  > = $Osdk.Instance<FabricProcessingBatch, OPTIONS, K>;
+    K extends keyof Isco8154Receipt.Props = keyof Isco8154Receipt.Props,
+  > = $Osdk.Instance<Isco8154Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FabricProcessingBatch.Props = keyof FabricProcessingBatch.Props,
+    K extends keyof Isco8154Receipt.Props = keyof Isco8154Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FabricProcessingBatch extends $ObjectTypeDefinition {
+export interface Isco8154Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FabricProcessingBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isco8154Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FabricProcessingBatch.ObjectSet;
-    props: FabricProcessingBatch.Props;
-    linksType: FabricProcessingBatch.Links;
-    strictProps: FabricProcessingBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'FabricProcessingBatch';
-    description: 'A single batch of fabric undergoing bleaching, dyeing, or cleaning operations tracked through the full lifecycle.';
-    displayName: 'Fabric Processing Batch';
+    objectSet: Isco8154Receipt.ObjectSet;
+    props: Isco8154Receipt.Props;
+    linksType: Isco8154Receipt.Links;
+    strictProps: Isco8154Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8154Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8154.';
+    displayName: 'ISCO-8154 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface FabricProcessingBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concentrationReadings: $ObjectMetadata.Link<ChemicalConcentrationReading, true>;
-      governanceDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
-      temperatureReadings: $ObjectMetadata.Link<ProcessTemperatureReading, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco8154SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,45 +199,45 @@ export interface FabricProcessingBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FabricType'
-       */
-      fabricType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredConcentration'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredConcentration: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredTemperature'
+       *   display name: 'ReceiptId'
        */
-      measuredTemperature: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessTemperatureMax'
+       *   display name: 'RepositoryAnchorId'
        */
-      processTemperatureMax: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessTemperatureMin'
+       *   display name: 'RootCid'
        */
-      processTemperatureMin: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetConcentrationCeiling'
+       *   display name: 'SchemeEntryId'
        */
-      targetConcentrationCeiling: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface FabricProcessingBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FabricProcessingBatch';
+    rid: 'ri.Isco8154Receipt';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FabricProcessingBatch = {
+export const Isco8154Receipt = {
   type: 'object',
-  apiName: 'FabricProcessingBatch',
+  apiName: 'Isco8154Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FabricProcessingBatch',
+    rid: 'ri.Isco8154Receipt',
   },
-} satisfies FabricProcessingBatch & { internalDoNotUseMetadata: { rid: string } } as FabricProcessingBatch;
+} satisfies Isco8154Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8154Receipt;
