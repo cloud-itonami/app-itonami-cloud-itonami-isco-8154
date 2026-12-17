@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessTemperatureReading } from './ProcessTemperatureReading.js';
+import type { Isco8154ConceptNode } from './Isco8154ConceptNode.js';
+import type { Isco8154Receipt } from './Isco8154Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyEnvelopeBand {
+export namespace Isco8154SchemeEntry {
   export type PropertyKeys =
-    | 'applicableFabricType'
-    | 'bandId'
-    | 'bandName'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'maxTemperature'
-    | 'minTemperature'
-    | 'readingId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceReading: $SingleLinkAccessor<ProcessTemperatureReading>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco8154ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco8154Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicableFabricType'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly applicableFabricType: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BandId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bandId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BandName'
+     *   display name: 'CodebookDigest'
      */
-    readonly bandName: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +88,33 @@ export namespace SafetyEnvelopeBand {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxTemperature'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maxTemperature: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinTemperature'
+     *   display name: 'RevisionLabel'
      */
-    readonly minTemperature: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReadingId'
+     *   display name: 'SchemeCode'
      */
-    readonly readingId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace SafetyEnvelopeBand {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyEnvelopeBand, SafetyEnvelopeBand.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8154SchemeEntry, Isco8154SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyEnvelopeBand.Props = keyof SafetyEnvelopeBand.Props,
-  > = $Osdk.Instance<SafetyEnvelopeBand, OPTIONS, K>;
+    K extends keyof Isco8154SchemeEntry.Props = keyof Isco8154SchemeEntry.Props,
+  > = $Osdk.Instance<Isco8154SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyEnvelopeBand.Props = keyof SafetyEnvelopeBand.Props,
+    K extends keyof Isco8154SchemeEntry.Props = keyof Isco8154SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyEnvelopeBand extends $ObjectTypeDefinition {
+export interface Isco8154SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyEnvelopeBand';
-  primaryKeyApiName: 'bandId';
+  apiName: 'Isco8154SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyEnvelopeBand.ObjectSet;
-    props: SafetyEnvelopeBand.Props;
-    linksType: SafetyEnvelopeBand.Links;
-    strictProps: SafetyEnvelopeBand.StrictProps;
-    requiredProps: 'bandId';
-    apiName: 'SafetyEnvelopeBand';
-    description: 'A registered process-temperature safety band defining acceptable min/max ranges for a fabric processing operation.';
-    displayName: 'Safety Envelope Band';
+    objectSet: Isco8154SchemeEntry.ObjectSet;
+    props: Isco8154SchemeEntry.Props;
+    linksType: Isco8154SchemeEntry.Links;
+    strictProps: Isco8154SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco8154SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-8154).';
+    displayName: 'ISCO-8154 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +166,39 @@ export interface SafetyEnvelopeBand extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceReading: $ObjectMetadata.Link<ProcessTemperatureReading, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco8154ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco8154Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bandId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicableFabricType'
+       *   display name: 'CanonicalParentScheme'
        */
-      applicableFabricType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BandId'
+       *   display name: 'CanonicalTargetId'
        */
-      bandId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BandName'
+       *   display name: 'CodebookDigest'
        */
-      bandName: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +226,33 @@ export interface SafetyEnvelopeBand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxTemperature'
+       *   display name: 'RepositoryAnchorId'
        */
-      maxTemperature: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinTemperature'
+       *   display name: 'RevisionLabel'
        */
-      minTemperature: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadingId'
+       *   display name: 'SchemeCode'
        */
-      readingId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface SafetyEnvelopeBand extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyEnvelopeBand';
+    rid: 'ri.Isco8154SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'bandId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyEnvelopeBand = {
+export const Isco8154SchemeEntry = {
   type: 'object',
-  apiName: 'SafetyEnvelopeBand',
+  apiName: 'Isco8154SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bandId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyEnvelopeBand',
+    rid: 'ri.Isco8154SchemeEntry',
   },
-} satisfies SafetyEnvelopeBand & { internalDoNotUseMetadata: { rid: string } } as SafetyEnvelopeBand;
+} satisfies Isco8154SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco8154SchemeEntry;
